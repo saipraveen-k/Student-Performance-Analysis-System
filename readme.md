@@ -42,10 +42,10 @@ graph TD
 
 ## 🛠️ Tech Stack
 
-- **Language**: Java 25 (OpenJDK 25.0.2)
+- **Language**: Java 17+
 - **UI Framework**: JavaFX 17.0.2
 - **Database**: PostgreSQL 16+ (Driver: 42.7.9)
-- **Build System**: Manual / Shell Scripts (No Maven/Gradle)
+- **Build System**: Maven
 
 ## 📂 Project Structure
 
@@ -62,12 +62,10 @@ Student-Performance-Analysis-System/
 │       └── resources/
 │           ├── fxml/         # UI Layouts (.fxml files)
 │           └── css/          # Stylesheets (.css files)
-├── lib/                      # External libraries
 ├── database/
 │   └── schema.sql            # Database creation script
 ├── docs/                     # Documentation
-├── javafx/                   # JavaFX SDK
-└── postgresql-42.7.9.jar     # JDBC Driver
+└── pom.xml                   # Build file and dependencies
 ```
 
 ## 🏃 Getting Started
@@ -77,7 +75,8 @@ For detailed step-by-step instructions on how to compile and run the application
 ### Quick Setup
 1. **Database**: Ensure PostgreSQL is running and create a database named `student_performance_db`.
 2. **Schema**: Run `database/schema.sql` to set up tables.
-3. **Run**: Use the provided scripts in the `RUN_GUIDE.md` to compile and launch.
+3. **Password**: Set `DB_PASSWORD` to your PostgreSQL password.
+4. **Run**: `mvn compile javafx:run`
 
 ## 🤝 Contributing
 Contributions are welcome! Please fork the repository and submit a pull request.
