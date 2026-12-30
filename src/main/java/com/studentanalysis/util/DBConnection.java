@@ -5,14 +5,20 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String URL = "jdbc:postgresql://localhost:5432/student_performance_db";
-    private static final String USERNAME = "postgres";
-    private static final String PASSWORD = "root";
+    private static final String URL =
+            env("DB_URL", "jdbc:postgresql://localhost:5432/student_performance_db");
+    private static final String USERNAME = env("DB_USER", "postgres");
+    private static final String PASSWORD = env("DB_PASSWORD", "");
 
     private static Connection connection = null;
 
     // Private constructor to prevent instantiation
     private DBConnection() {}
+
+    private static String env(String name, String fallback) {
+        String value = System.getenv(name);
+        return value == null || value.isBlank() ? fallback : value;
+    }
 
     public static Connection getConnection() throws SQLException {
         if (connection == null || connection.isClosed()) {
