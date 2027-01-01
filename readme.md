@@ -44,7 +44,7 @@ graph TD
 
 - **Language**: Java 17+
 - **UI Framework**: JavaFX 17.0.2
-- **Database**: PostgreSQL 16+ (Driver: 42.7.9)
+- **Database**: PostgreSQL 16+ (Driver: 42.7.15)
 - **Build System**: Maven
 
 ## 📂 Project Structure
