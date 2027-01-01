@@ -119,10 +119,10 @@ INSERT INTO marks (student_id, subject_id, marks_obtained, total_marks, exam_dat
 ### Running Tests
 ```bash
 # Compile the project
-javac -cp "postgresql-42.7.9.jar;javafx-sdk-25\lib\*" -d . src/main/java/com/studentanalysis/*.java src/main/java/com/studentanalysis/*/*.java
+mvn compile
 
 # Run the application for manual testing
-java --module-path "javafx-sdk-25\lib" --add-modules javafx.controls,javafx.fxml -cp ".;postgresql-42.7.9.jar" com.studentanalysis.MainApp
+mvn javafx:run
 ```
 
 ### Test Checklist
